@@ -1,0 +1,312 @@
+:root{                                       /* proměnné pro celou stránku; :root = nejvyšší prvek, takže platí všude */
+    --color-primary: #690500;                /* hlavní (vínová) barva; měníš ji jen tady */
+    --color-secondary: #eca84e;              /* doplňková (zlatá) barva pro text a odkazy */
+    --color-additional: #210F04;             /* tmavá barva; NIKDE se nepoužívá, dá se smazat */
+    --color-optional: #452103;               /* další tmavá barva; NIKDE se nepoužívá, dá se smazat */
+    --header-height: 80px;                   /* výška hlavičky; potřebuju ji na víc místech, proto proměnná */
+}
+
+*{                                           /* hvězdička = všechny prvky */
+    box-sizing: border-box;                  /* padding a border se počítají do šířky, prvky pak nepřetékají */
+}
+
+html{                                        /* celý dokument */
+    scroll-behavior: smooth;                 /* po kliknutí v menu stránka plynule sjede, místo aby skočila */
+}
+
+body{                                        /* tělo stránky */
+    background-color: black;                 /* černé pozadí, aby ladilo s tmavými fotkami */
+    margin: 0;                               /* zruší výchozí okraj prohlížeče, ať nejsou mezery po stranách */
+    font-size: 1.25rem;                      /* větší základní písmo kvůli čitelnosti */
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; /* font; když chybí, použije se další v pořadí */
+}
+
+h2{                                          /* nadpisy sekcí */
+    font-size: 2.5rem;                       /* velikost 2,5násobek základu stránky, ať jsou výrazné */
+}
+
+a{                                           /* všechny odkazy */
+    color: var(--color-secondary);           /* zlatá místo výchozí modré, ta by nebyla vidět */
+}
+
+
+/* ----------------------------------------------------------------------------------------------------------------------------------------*/
+#navbar{                                     /* hlavička s nadpisem a menu */
+    display: flex;                           /* flexbox: nadpis a menu budou vedle sebe */
+    justify-content: space-between;          /* nadpis úplně vlevo, menu úplně vpravo */
+    align-items: center;                     /* svisle na střed */
+    padding: 0 10px;                         /* nahoře a dole 0, po stranách 10px, ať se text nelepí na kraj */
+    height: var(--header-height);            /* pevná výška podle proměnné */
+    background-color: var(--color-primary);  /* vínové pozadí */
+    color: var(--color-secondary);           /* zlatý text */
+    position: sticky;                        /* hlavička se při scrollování přilepí */
+    top: 0;                                  /* přilepí se k hornímu okraji */
+    z-index: 100;                            /* bude nad ostatním obsahem, ať ji nic nepřekryje */
+}
+
+#navbar ul{                                  /* seznam odkazů v menu */
+    display: flex;                           /* položky vedle sebe */
+    gap: 15px;                               /* mezera mezi odkazy */
+    margin: 0;                               /* zruší výchozí okraj seznamu */
+    padding: 0;                              /* zruší výchozí odsazení seznamu */
+    list-style: none;                        /* schová odrážky */
+}
+/* -----------------------------------------------------------------------------------------------------------------------------------------*/
+section{                                     /* všechny sekce */
+    scroll-margin-top: var(--header-height); /* po kliknutí v menu se začátek sekce neschová pod hlavičku */
+}
+
+.panel{                                      /* společný styl všech sekcí */
+    min-height: calc(100vh - var(--header-height)); /* aspoň výška okna bez hlavičky, sekce vyplní obrazovku */
+    display: flex;                           /* flexbox pro obsah sekce */
+    flex-direction: column;                  /* prvky pod sebe */
+    justify-content: flex-start;             /* obsah začíná nahoře (je to i výchozí hodnota) */
+    padding: 20px;                           /* vnitřní odsazení od krajů */
+    color: var(--color-secondary);           /* zlatý text */
+    background-size: cover;                  /* obrázek na pozadí pokryje celou sekci */
+    background-position: center;             /* obrázek je vycentrovaný */
+    background-repeat: no-repeat;            /* obrázek se neopakuje */
+}
+
+.panel > h2{                                 /* h2, které je přímo uvnitř sekce */
+    text-align: center;                      /* nadpis na střed */
+}
+
+/* -----------------------------------------------------------------------------------------------------------------------------------------*/
+
+#uvod{                                       /* úvodní sekce */
+    position: relative;                      /* video uvnitř se umisťuje vůči této sekci */
+    isolation: isolate;                      /* vlastní vrstvení, video se z-index -1 nezapadne za sekci */
+    overflow: hidden;                        /* schová, co by přesahovalo (tady není nutné) */
+    padding-top: 20px;                       /* menší mezera nahoře, aby se text vešel na obrazovku */
+
+}
+
+#uvod h2, #uvod p{                           /* nadpis a odstavce v úvodu */
+    margin: 0 auto;                          /* bez mezer nahoře a dole, auto po stranách drží blok na středu */
+
+}
+
+#uvod h3{                                    /* podnadpisy v úvodu */
+    margin: 8px 0 4px;                       /* 8px nahoře, 0 po stranách, 4px dole: text je víc u sebe */
+}
+
+.video-pozadi{                               /* video na pozadí */
+    position: absolute;                      /* vyjme video z toku, text může ležet přes něj */
+    top: 0;                                  /* od horního okraje sekce */
+    left: 0;                                 /* od levého okraje sekce */
+    width: 100%;                             /* přes celou šířku */
+    height: 100%;                            /* přes celou výšku */
+    object-fit: cover;                       /* vyplní plochu bez deformace, okraje ořízne */
+    z-index: -1;                             /* video je za textem */
+    filter: brightness(0.35);                /* ztmaví na 35 % jasu, aby byl text čitelný */
+}
+
+.odstavce{                                   /* obal textových bloků */
+    flex: 1;                                 /* zabere zbylou výšku sekce */
+    display: flex;                           /* flexbox */
+    flex-direction: column;                  /* bloky pod sebou */
+    justify-content: center;                 /* bloky svisle na střed */
+    text-align: center;                      /* text na střed */
+}
+
+/* -----------------------------------------------------------------------------------------------------------------------------------------*/
+#dovednosti{                                 /* sekce Dovednosti */
+     position: relative;                     /* video se umisťuje vůči této sekci */
+    isolation: isolate;                      /* video zůstane nad pozadím sekce a pod textem */
+
+}
+
+/* ===== Obrázky na pozadí ostatních sekcí (názvy souborů si změň) ===== */
+
+.bg-omne{                                    /* pozadí sekce O mně */
+    background-image:                        /* obrázek na pozadí (dvě vrstvy) */
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.65)), /* tmavý průhledný přechod přes fotku kvůli čitelnosti */
+        url("../fotky/jaakendamy.jpg");      /* fotka; .. znamená o složku výš ze složky s CSS */
+}
+
+
+
+
+.mrizka{                                     /* mřížka s videi */
+    display: grid;                           /* zapne grid */
+    grid-template-columns: 1fr 1fr 1fr 1fr;  /* 4 stejné sloupce, takže 8 videí = 2 řady */
+    gap: 20px;                               /* mezery mezi videi */
+    text-align: center;                      /* popisky na střed */
+}
+
+.mrizka video{                               /* videa v mřížce */
+
+    width: 100%;                             /* na šířku sloupce */
+    aspect-ratio: 16 / 9;                    /* všechna videa mají stejný tvar, i ta natočená na výšku */
+    background-color: black;                 /* prázdné místo po stranách je černé */
+}
+
+#galerie .mrizka{                            /* mřížka v galerii; #id má větší váhu, přebije pravidla výše */
+    width: 95%;                              /* skoro celá šířka stránky */
+    max-width: 1800px;                       /* na velkém monitoru se dál nezvětšuje */
+    margin: 0 auto;                          /* na střed */
+    gap: 50px 30px;                          /* 50px mezi řadami, 30px mezi sloupci */
+}
+
+.bg-galerie{                                 /* pozadí galerie */
+    background-image:                        /* obrázek na pozadí (dvě vrstvy) */
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), /* ztmavení na 50 % */
+        url("../fotky/backgroundimage.avif"); /* soubor s obrázkem */
+}
+
+
+/* -----------------------------------------------------------------------------------------------------------------------------------------*/
+
+#kontakt form{                               /* formulář */
+    display: flex;                           /* flexbox */
+    flex-direction: column;                  /* pole pod sebou */
+    gap: 10px;                               /* mezery mezi poli */
+    width: 100%;                             /* na celou dostupnou šířku */
+    max-width: 500px;                        /* ale nejvýš 500px, širší pole se špatně vyplňují */
+    margin: 0 auto;                          /* formulář na střed */
+}
+
+#kontakt input,                              /* textová pole */
+#kontakt textarea,                           /* pole pro zprávu */
+#kontakt button{                             /* tlačítko */
+    font: inherit;                           /* stejné písmo jako zbytek stránky */
+    padding: 10px;                           /* víc místa uvnitř, lépe se kliká */
+}
+
+#kontakt label {                             /* popisky polí */
+    text-align: center;                      /* na střed */
+}
+
+#kontakt address{                            /* adresa */
+    text-align: center;                      /* na střed */
+    font-style: normal;                      /* zruší výchozí kurzívu */
+    margin: 20px 0;                          /* 20px nahoře a dole, oddělí ji od formuláře a mapy */
+}
+
+#kontakt iframe{                             /* mapa */
+    width: 100%;                             /* přes celou šířku */
+    height: 300px;                           /* pevná výška, jinak by byla jen 150px */
+    border: 0;                               /* bez rámečku (náhrada za zastaralý frameborder) */
+}
+
+/* -----------------------------------------------------------------------------------------------------------------------------------------*/
+
+
+footer{                                      /* patička */
+    background-color: var(--color-primary);  /* stejná barva jako hlavička */
+    color: var(--color-secondary);           /* zlatý text */
+    text-align: center;                      /* text na střed */
+    padding: 15px;                           /* vnitřní odsazení */
+}
+
+footer p{                                    /* odstavec v patičce */
+    margin: 0;                               /* bez okrajů, ať patička není zbytečně vysoká */
+}
+
+/* ===== Media queries (desktop-first, od největšího po nejmenší) ===== */
+
+@media (min-width: 1200px){                  /* velký desktop: platí od šířky 1200px */
+    /* velký desktop: obsah se nerozlézá do šířky (video se vynechá) */
+    .panel > *:not(.video-pozadi){           /* všechno přímo v sekcích kromě videa na pozadí */
+        width: 100%;                         /* využije dostupnou šířku */
+        max-width: 1100px;                   /* ale nejvýš 1100px, ať nejsou řádky moc dlouhé */
+        margin-left: auto;                   /* vycentrování zleva */
+        margin-right: auto;                  /* vycentrování zprava */
+    }
+}
+
+@media (max-width: 1280px){                  /* platí do šířky 1280px */
+    #navbar h1{                              /* hlavní nadpis */
+        font-size: 1.6rem;                   /* menší, aby se vešel vedle menu */
+    }
+    #navbar ul{                              /* menu */
+        gap: 10px;                           /* menší mezery */
+    }
+    #navbar a{                               /* odkazy v menu */
+        font-size: 1rem;                     /* menší písmo */
+    }
+}
+
+@media (max-width: 1024px){                  /* tablet: do 1024px */
+
+    #navbar h1{                              /* hlavní nadpis */
+    font-size: 1.3rem;                       /* ještě menší */
+}
+    /* tablet */
+    .panel{                                  /* sekce */
+        padding: 20px 30px;                  /* větší odsazení po stranách */
+    }
+}
+
+@media (max-width: 768px){                   /* mobil: do 768px */
+    /* mobil: hlavička už není sticky, menu pod nadpisem */
+    #navbar{                                 /* hlavička */
+        flex-direction: column;              /* nadpis a menu pod sebe */
+        height: auto;                        /* výška podle obsahu, dva řádky se do 80px nevejdou */
+        padding: 10px;                       /* menší odsazení */
+        position: static;                    /* nepřilepuje se, zabírala by moc obrazovky */
+    }
+    #navbar ul{                              /* menu */
+        flex-wrap: wrap;                     /* odkazy se můžou zalomit na další řádek */
+        justify-content: center;             /* na střed */
+    }
+    section{                                 /* sekce */
+        scroll-margin-top: 0;                /* hlavička není přilepená, odsazení netřeba */
+    }
+    .panel{                                  /* sekce */
+        min-height: 100vh;                   /* na celou výšku obrazovky, hlavičku už neodečítám */
+        padding: 20px;                       /* menší odsazení */
+    }
+    #uvod{                                   /* úvod */
+        padding-top: 30px;                   /* odsazení nahoře */
+    }
+    #galerie .mrizka{                        /* galerie */
+        grid-template-columns: 1fr 1fr;      /* jen 2 sloupce, ať videa nejsou maličká */
+    }
+}
+
+@media (max-width: 480px){                   /* malý mobil: do 480px */
+    /* malý mobil */
+    .panel{                                  /* sekce */
+        padding: 15px 10px;                  /* co nejméně odsazení, ať zbyde místo na obsah */
+    }
+    #uvod{                                   /* úvod */
+        padding-top: 20px;                   /* menší odsazení nahoře */
+    }
+    #navbar ul{                              /* menu */
+        gap: 10px;                           /* menší mezery (stejné už nastavuje pravidlo pro 1280px) */
+    }
+}
+
+/* ===== Tisk ===== */
+
+@media print{                                /* styly jen pro tisk */
+    nav,                                     /* při tisku skryj menu */
+    form,                                    /* formulář */
+    iframe,                                  /* mapu */
+    video{                                   /* a videa */
+        display: none;                       /* na papíře nemají smysl */
+    }
+    body{                                    /* tělo stránky */
+        background: white;                   /* bílé pozadí, šetří inkoust */
+        color: #000;                         /* černý text */
+    }
+    #navbar,                                 /* hlavička */
+    footer{                                  /* a patička */
+        background: none;                    /* bez barevného pozadí */
+        color: #000;                         /* černý text */
+        position: static;                    /* hlavička se nepřilepuje */
+    }
+    .panel{                                  /* sekce */
+        background: none;                    /* bez obrázků na pozadí */
+        min-height: auto;                    /* jen tak vysoké, kolik je obsahu */
+        color: #000;                         /* černý text */
+    }
+    #o-mne .omne-text{                       /* prvek, který v HTML není; dá se smazat */
+        background: none;                    /* bez pozadí */
+    }
+    a{                                       /* odkazy */
+        color: #000;                         /* černé, ať jsou na papíře vidět */
+    }
+}
